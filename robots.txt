@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /start/
+Disallow: /thanks/
+
+Sitemap: https://sathvikiyer-dev.github.io/sitemap.xml
