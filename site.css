@@ -109,7 +109,6 @@ button, .btn, summary, .chip { user-select: none; -webkit-user-select: none; }
 .nav .brand { justify-self: center; }
 .mark { width: 28px; height: 28px; flex: none; }
 .mark rect { fill: var(--ink); }
-.mark path { fill: none; stroke: var(--bg); stroke-width: 2.6; stroke-linecap: round; }
 .nav__end { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .nav__end .btn { min-height: 44px; }
 .nav__toggle { display: none; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-btn); background: var(--surface); color: var(--ink); font: 500 15px/1 var(--font-text); cursor: pointer; transition: transform 160ms var(--ease-out); }
