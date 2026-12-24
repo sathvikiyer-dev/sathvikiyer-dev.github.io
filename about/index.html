@@ -1,123 +1,68 @@
 <!DOCTYPE html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About Symmy Tech: Sathvik, a web designer in Bengaluru | Symmy Tech</title>
-<meta name="description" content="Symmy Tech is Sathvik, a one-person web studio in Bengaluru, India, building websites for US local service businesses. How working across time zones works.">
-<meta name="page-type" content="service">
-<meta name="site-kind" content="other">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Sathvik, who builds the sites | Symmy Tech</title>
+<meta name="description" content="Symmy Tech is Sathvik, one person in Bengaluru, India, building websites for small US businesses.">
 <meta name="theme-color" content="#e8e8e3">
 <link rel="canonical" href="https://symmytech.online/about/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Symmy Tech">
-<meta property="og:title" content="About Symmy Tech: Sathvik, a web designer in Bengaluru | Symmy Tech">
-<meta property="og:description" content="Symmy Tech is Sathvik, a one-person web studio in Bengaluru, India, building websites for US local service businesses. How working across time zones works.">
+<meta property="og:title" content="About Sathvik, who builds the sites | Symmy Tech">
+<meta property="og:description" content="Symmy Tech is Sathvik, one person in Bengaluru, India, building websites for small US businesses.">
 <meta property="og:url" content="https://symmytech.online/about/">
-<meta property="og:image" content="https://symmytech.online/img/share.jpg">
+<meta property="og:image" content="https://symmytech.online/img/site/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),1300)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
+<link rel="preload" href="/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/albert.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/studio.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<!-- Deal: as the homepage. Moment: word-highlight on the why-local statement (#why). No photographs of people: the live clock is the picture. -->
-<header class="nav">
-  <div class="wrap nav__in">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <nav class="nav__links" aria-label="Main"><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/process/">Process</a><a href="/about/" aria-current="page">About</a><a href="/faq/">FAQ</a></nav>
-    <a class="brand" href="/" aria-label="Symmy Tech, home"><svg class="mark" viewBox="116 116 280 280" aria-hidden="true"><path style="fill:currentColor;stroke:none" d="M372 116H228A88 88 0 0 0 228 292L229 292L265 220H228A16 16 0 0 1 228 188H300A72 72 0 0 0 372 116Z"/><path style="fill:#bfb21a;stroke:none" transform="rotate(180 256 256)" d="M372 116H228A88 88 0 0 0 228 292L229 292L265 220H228A16 16 0 0 1 228 188H300A72 72 0 0 0 372 116Z"/></svg><span>Symmy Tech</span></a>
-    <div class="nav__end">
-      <a class="btn" href="/contact/">Get a free demo</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open the menu"><svg class="i-open" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg>Menu</button>
-    </div>
-  </div>
-  <div class="sheet" id="sheet">
-    <nav aria-label="Menu"><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/process/">Process</a><a href="/about/" aria-current="page">About</a><a href="/faq/">FAQ</a><a href="/contact/" class="btn">Get a free demo</a></nav>
-    <p class="sheet__note">Sathvik, Bengaluru, India. Replies within one business day.</p>
-  </div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" style="--bar:#e8e8e3">
+<a class="logo" href="/" aria-label="Symmy Tech, home"><svg viewBox="116 116 280 280" aria-hidden="true"><path fill="currentColor" d="M372 116H228A88 88 0 0 0 228 292L229 292L265 220H228A16 16 0 0 1 228 188H300A72 72 0 0 0 372 116Z"/><path fill="#bfb21a" transform="rotate(180 256 256)" d="M372 116H228A88 88 0 0 0 228 292L229 292L265 220H228A16 16 0 0 1 228 188H300A72 72 0 0 0 372 116Z"/></svg><span>Symmy Tech</span></a>
+<nav aria-label="Main"><a href="/work/">Samples</a><a href="/pricing/">Price</a><a href="/about/" aria-current=page>About</a><a href="/faq/">Questions</a></nav>
+<a class="btn" href="/contact/"><span>Get a </span>free sample</a>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></summary><nav aria-label="Menu"><a href="/work/">Samples</a><a href="/pricing/">Price</a><a href="/about/" aria-current=page>About</a><a href="/faq/">Questions</a><a href="/process/">How it works</a></nav></details>
 </header>
-<main id="top">
+<main id="main">
 
-<section class="hero" data-enter aria-labelledby="hero-h">
-  <div class="wrap">
-    <div class="hero-text">
-      <div class="hero-copy">
-        <h1 id="hero-h">A one-person website studio in Bengaluru</h1>
-        <p class="lead">Symmy Tech is me, Sathvik. I design and build websites for US local service businesses, and I'm the one who answers your email, builds your site and launches it.</p>
-        <div class="btn-row"><a class="btn" href="/contact/">Get a free demo<svg class="m-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn--secondary" href="/work/">See the designs</a></div>
-      </div>
-      <div class="hero-visual hero-visual--doc">
-        <div class="doc clock" data-ui data-clock role="group" aria-label="Your time and Sathvik's time in Bengaluru">
-  <div class="clock__row"><span class="clock__label">Your time</span><span class="clock__time" data-t="you">9:00 am</span></div>
-  <div class="clock__row"><span class="clock__label">Bengaluru</span><span class="clock__time" data-t="blr">7:30 pm</span></div>
-  <p class="clock__note" data-t="diff">Bengaluru is 10½ hours ahead of US Eastern time in winter. Your morning is my evening, so your email is answered the same day you send it.</p>
-  <div class="zones"><div><b>New York</b><span data-tz="America/New_York">9:00 am</span></div><div><b>Chicago</b><span data-tz="America/Chicago">8:00 am</span></div><div><b>Denver</b><span data-tz="America/Denver">7:00 am</span></div><div><b>Los Angeles</b><span data-tz="America/Los_Angeles">6:00 am</span></div></div>
-</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="why" data-moment="word-highlight" aria-labelledby="why-h">
-  <div class="wrap statement-grid">
-    <div class="statement-copy">
-      <h2 id="why-h">Why I build for local trades</h2>
-      <p class="mo-wh__text">Most people find a plumber, a dentist or a salon on their phone, often in a hurry. A site that loads fast and puts your number one tap away turns that search into a call.</p>
-      <p class="lead muted">So that's all I build: sites for local service businesses, with the essentials done properly. Clear services, your phone number one tap away, and a form that sends you the job.</p>
-    </div>
-    <div class="statement-side statement-side--phone"><div class="device"><img src="/img/phone/plumbers.webp" width="390" height="844" alt="The plumbing design on a phone: emergency plumber in Austin, 24/7, with a Call button" loading="lazy" decoding="async"></div></div>
-  </div>
-</section>
-
-<section class="section" id="remote" aria-labelledby="remote-h">
-  <div class="wrap cols cols--57">
-    <div class="stack">
-      <h2 id="remote-h">Working with a studio 10½ hours ahead</h2>
-      <p class="lead">India is 9½ to 10½ hours ahead of US Eastern time, depending on daylight saving. Here's how that works day to day.</p>
-      <div class="doc mail" data-ui role="img" aria-label="An invoice for the 50% website deposit, $300">
-  <p class="mail__from"><img src="/img/icons/invoice.svg" width="17" height="20" alt="">Invoice from Symmy Tech</p>
-  <p class="mail__subject">Website, 50% deposit</p>
-  <ul class="rows"><li><span>Amount due</span><span class="amt">$300.00</span></li></ul>
-  <span class="mail__chip">Pay invoice</span>
-</div>
-    </div>
-    <div class="doc doc-sheet" data-ui role="group" aria-label="How working across time zones goes day to day">
-    <ul class="rows rows--big rows--text">
-      <li><span>Your morning is my evening<small>I keep my working hours on your side of the clock, and I reply within one business day.</small></span></li>
-      <li><span>Email first, a call if you want one<small>Most of the work happens by email, so you answer when it suits you. If you'd rather talk, we book a call in your daytime.</small></span></li>
-      <li><span>Paid in US dollars<small>By PayPal invoice or bank transfer. Half to start, half at launch.</small></span></li>
-      <li><span>Your accounts, in your name<small>The domain and hosting are yours, so your site never depends on me to stay online.</small></span></li>
-    </ul>
-    </div>
-  </div>
-</section>
-
+<section class="paper ph who"><h1>One person, start to finish</h1>
+<div class="cols"><div><p class="lead">Symmy Tech is me, Sathvik. <span data-here>I’m in Bengaluru, India, so your morning is my evening.</span></p></div>
+<div><p class="lead">I design and build websites for small US businesses. The person who quotes your site is the person who makes it.</p></div></div></section>
+<section class="white"><h2>Working with someone this far away</h2><ul class="list">
+<li><h3>Your morning, my evening</h3><p>India is 9½ to 10½ hours ahead of New York, depending on the time of year. I work evenings here, so your email usually gets its answer the same day, and always within one business day.</p></li>
+<li><h3>Email, or a call</h3><p>Most of it happens by email, whenever suits you. If you’d rather talk, we book a call in your daytime.</p></li>
+<li><h3>You pay an invoice</h3><p>In US dollars, through PayPal or by international bank transfer. Half to start, half when it’s live.</p></li>
+<li><h3>Everything in your name</h3><p>Your domain and your logins are yours, so the site never depends on me to stay up.</p></li>
+</ul></section>
+<section class="ink"><h2>How I make them</h2><div class="cols"><div><p class="lead">I start with what your customers ask before they pay, and build the page around the answers.</p></div><div><p>That’s why the roofing sample shows a full estimate and the med spa sample puts its prices on the front page. I look at every page on a phone first, because that’s where most people will find you.</p><p><a class="go" href="/work/">See the samples</a></p></div></div></section>
+<section class="brass end" id="request"><h2>What’s your business called?</h2><form class="f" name="contact" method="POST" action="https://api.web3forms.com/submit" data-check>
+<input type="hidden" name="access_key" value="4d225dbc-c826-4a3c-8cdd-f6aee44c306a"><input type="hidden" name="redirect" value="https://symmytech.online/thanks/"><input type="hidden" name="from_name" value="Symmy Tech website"><input type="hidden" name="subject" value="New sample request from the Symmy Tech website">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<div class=w><label for="f-business">Business name</label><input id="f-business" name="business" aria-describedby="f-business-err" required data-name="your business name" autocomplete="organization"><p class="err" id="f-business-err"></p></div>
+<div><label for="f-name">Your name</label><input id="f-name" name="name" aria-describedby="f-name-err" required data-name="your name" autocomplete="name"><p class="err" id="f-name-err"></p></div>
+<div><label for="f-email">Email</label><input id="f-email" name="email" aria-describedby="f-email-err" required data-name="your email address" type="email" autocomplete="email"><p class="err" id="f-email-err"></p></div>
+<div class=w><label for="f-message">What you do and where</label><textarea id="f-message" name="message" aria-describedby="f-message-err" required data-name="what you do and where" rows="3" placeholder="Med spa in Tulsa. Our site now is tulsaglow.example, or we don’t have one."></textarea><p class="err" id="f-message-err"></p></div>
+<div class="w"><button class="btn" type="submit">Send me a free sample</button></div><p role="status"></p>
+</form><aside>
+<p class="lead">Within one business day I’ll email you a link to a sample site with your name, city and phone number on it.</p>
+<p>Look at it on your phone and show it to whoever you like. No call needed. If it’s not for you, you owe nothing and I won’t keep emailing.</p>
+<p>Rather just write? <a class="go" href="mailto:sathvik@symmytech.online">sathvik@symmytech.online</a></p>
+</aside></section>
 </main>
-<footer class="closing">
-<div class="wrap">
-  <div class="close-row">
-    <div><h2>Get a free demo of your new website</h2><p>Send your business name and trade. I reply within one business day with a demo built for you.</p></div>
-    <div><a class="btn" href="/contact/">Get a free demo<svg class="m-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      </div>
-  </div>
-  <div class="foot">
-    <div class="foot__place">
-      <p class="where">Bengaluru, India</p>
-      <p>Symmy Tech is Sathvik, a one-person web studio building websites for US local service businesses.</p>
-    </div>
-    <nav class="foot__col" aria-label="Pages"><h3>Pages</h3><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/process/">Process</a><a href="/about/">About</a><a href="/faq/">FAQ</a></nav>
-    <div class="foot__col"><h3>Get in touch</h3><a href="mailto:sathvikiyer13@gmail.com" data-email>sathvikiyer13@gmail.com</a><a href="/start/">Client intake form</a></div>
-    <p class="legal"><span>© <span data-year>2026</span> Symmy Tech</span><span>Prices in US dollars, paid by PayPal or bank transfer</span></p>
-  </div>
+<footer>
+<div class="ft">
+<div><a class="mail" href="mailto:sathvik@symmytech.online">sathvik@symmytech.online</a>
+<p>Sathvik, Bengaluru, India. I reply within one business day.</p></div>
+<ul><li><a href="/work/">Samples</a></li><li><a href="/pricing/">Price</a></li><li><a href="/process/">How it works</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul>
 </div>
+<svg class="word" viewBox="140 116 1879 280" aria-hidden="true"><path fill="#e8e8e3" d="M372 116H228A88 88 0 0 0 228 292L229 292L265 220H228A16 16 0 0 1 228 188H300A72 72 0 0 0 372 116Z"/><path fill="#bfb21a" transform="rotate(180 256 256)" d="M372 116H228A88 88 0 0 0 228 292L229 292L265 220H228A16 16 0 0 1 228 188H300A72 72 0 0 0 372 116Z"/><path fill="#e8e8e3" d="M493.53 298.89Q495.16 306.49 499.91 312.59Q504.66 318.7 512.66 322.23Q520.67 325.76 531.8 325.76Q548.9 325.76 557.31 317.75Q565.73 309.74 565.73 298.89Q565.73 289.93 560.44 283.96Q555.14 277.99 545.64 273.78Q536.14 269.57 523.93 265.77Q512.8 262.51 502.49 258.85Q492.17 255.19 483.89 249.62Q475.61 244.06 470.73 235.24Q465.84 226.41 466.11 213.11Q466.11 195.74 474.26 183.66Q482.4 171.59 497.06 165.34Q511.71 159.1 530.71 159.1Q546.73 159.1 559.62 163.58Q572.51 168.06 581.47 176.61Q590.43 185.16 594.77 197.64L565.19 207.41Q563.56 201.44 558.67 196.69Q553.79 191.94 546.59 189.23Q539.4 186.51 530.99 186.24Q521.76 185.97 514.56 188.96Q507.37 191.94 503.03 197.51Q498.69 203.07 498.69 210.4Q498.69 218.81 503.57 223.56Q508.46 228.31 516.46 231.44Q524.47 234.56 534.24 237.81Q545.64 241.07 556.91 245.28Q568.17 249.49 577.54 255.86Q586.9 262.24 592.6 272.01Q598.3 281.79 598.3 296.44Q598.3 312.19 591.11 324.94Q583.91 337.7 569.26 345.3Q554.6 352.9 532.89 352.9Q515.24 352.9 500.72 347.61Q486.2 342.31 476.56 332.41Q466.93 322.5 463.94 308.93ZM714.47 215.29H746.77L666.97 405.29H636.57L661 347.2L608.07 215.29H642L677.83 311.37ZM762.79 215.29H790.47L792.64 228.04Q799.43 221.26 808.66 217.32Q817.89 213.39 828.74 213.39Q842.31 213.39 853.17 218.95Q864.03 224.51 870.81 235.1Q877.87 224.51 890.09 218.95Q902.3 213.39 916.41 213.39Q932.43 213.39 944.24 220.04Q956.04 226.69 962.56 239.58Q969.07 252.47 969.07 271.74V351H938.13V275.81Q938.13 258.71 930.94 250.03Q923.74 241.34 909.9 241.34Q895.79 241.34 887.91 250.16Q880.04 258.99 880.04 276.36V351H849.37V275.81Q849.37 258.71 842.72 250.03Q836.07 241.34 822.23 241.34Q808.11 241.34 800.79 250.16Q793.46 258.99 793.46 276.09V351H762.79ZM996.21 215.29H1023.9L1026.07 228.04Q1032.86 221.26 1042.09 217.32Q1051.31 213.39 1062.17 213.39Q1075.74 213.39 1086.6 218.95Q1097.46 224.51 1104.24 235.1Q1111.3 224.51 1123.51 218.95Q1135.73 213.39 1149.84 213.39Q1165.86 213.39 1177.66 220.04Q1189.47 226.69 1195.99 239.58Q1202.5 252.47 1202.5 271.74V351H1171.56V275.81Q1171.56 258.71 1164.36 250.03Q1157.17 241.34 1143.33 241.34Q1129.21 241.34 1121.34 250.16Q1113.47 258.99 1113.47 276.36V351H1082.8V275.81Q1082.8 258.71 1076.15 250.03Q1069.5 241.34 1055.66 241.34Q1041.54 241.34 1034.21 250.16Q1026.89 258.99 1026.89 276.09V351H996.21ZM1322.47 215.29H1354.77L1274.97 405.29H1244.57L1269 347.2L1216.07 215.29H1250L1285.83 311.37ZM1431.86 161H1581.14V187.87H1522.79V351H1490.49V187.87H1431.86ZM1663.11 352.9Q1642.76 352.9 1627.42 343.94Q1612.09 334.99 1603.54 318.97Q1594.99 302.96 1594.99 282.06Q1594.99 262.24 1603.4 246.77Q1611.81 231.3 1626.74 222.34Q1641.67 213.39 1660.67 213.39Q1679.94 213.39 1694.6 221.8Q1709.26 230.21 1717.54 245.28Q1725.81 260.34 1725.81 280.16Q1725.81 283.41 1725.54 287.08Q1725.27 290.74 1724.73 294.81H1628.1Q1629.46 304.31 1634.21 311.24Q1638.96 318.16 1646.29 321.96Q1653.61 325.76 1663.11 325.76Q1674.51 325.76 1683.61 321.14Q1692.7 316.53 1696.23 308.93L1723.1 317.89Q1714.96 334.17 1698.94 343.54Q1682.93 352.9 1663.11 352.9ZM1692.43 269.84Q1692.16 261.43 1687.81 254.64Q1683.47 247.86 1676.41 243.92Q1669.36 239.99 1660.67 239.99Q1653.07 239.99 1646.29 243.79Q1639.5 247.59 1634.75 254.24Q1630 260.89 1628.64 269.84ZM1806.7 352.9Q1787.16 352.9 1772.23 344.08Q1757.3 335.26 1749.02 319.79Q1740.74 304.31 1740.74 283.69Q1740.74 262.79 1749.16 247.04Q1757.57 231.3 1772.64 222.34Q1787.7 213.39 1807.51 213.39Q1828.41 213.39 1844.7 223.29Q1860.99 233.2 1868.04 250.03L1840.09 259.26Q1836.56 250.84 1828.01 245.82Q1819.46 240.8 1808.6 240.8Q1797.74 240.8 1789.87 246.09Q1782 251.39 1777.79 260.89Q1773.59 270.39 1773.59 283.41Q1773.59 302.96 1783.09 314.22Q1792.59 325.49 1809.14 325.49Q1819.73 325.49 1828.14 320.74Q1836.56 315.99 1841.17 307.3L1868.59 316.8Q1860.71 333.36 1844.02 343.13Q1827.33 352.9 1806.7 352.9ZM1890.57 155.57H1921.24V227.77Q1927.76 221.26 1937.26 217.32Q1946.76 213.39 1958.43 213.39Q1973.63 213.39 1985.16 220.04Q1996.7 226.69 2003.08 239.58Q2009.46 252.47 2009.46 271.74V351H1977.7V275.81Q1977.7 258.71 1970.78 250.03Q1963.86 241.34 1950.01 241.34Q1935.9 241.34 1928.57 250.3Q1921.24 259.26 1921.24 276.36V351H1890.57Z"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjNGZmNzJhMS05MWVlLTQ1ODUtYTg0NC04MTFhZTZhMGU3YjgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNz4wJakvTag5moK8ewx/7UAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkYzM0Y2M4ZS0zZTIyLTRlNTAtYjc0OS05ZjY0ZjYxMTMzZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoduvLPQjZg389uw5VX5BvNgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggcvozyrDVlYqFfUYLp8gN820K6RyZM8p0mSpKwOmEFRCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPylcsiPCJMqvEzms+/DEmIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFRFnPOzHCPMTYoHIk5oNL92dPDjIQBOaAZJEr2Gnb0EZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRHmZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmM0ZmY3MmExLTkxZWUtNDU4NS1hODQ0LTgxMWFlNmEwZTdiOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE4OWU3ZmM3LWZmZGMtNDQ0MC05Y2VjLTk3NzUxM2ZhYTIxM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBy+jPKsNWVioV9RgunyA3zbQrpHJkzynSZKkrA6YQVEKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggFV4z4CjNckFGkq0Xov3VpxfaTRQ6zu6j8yu88MWLQUiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggZiPJhDjfcwdzwoA7nCZjqq6Qp2jVudtLK97h6dkNa+t0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGmfvt3zvVBdF7AR7s3RVWyAfgFBvtC/wTLzqBLOoSkttGWWvLDxAFe4z7KIhs30+phoAjyLNDrkzfbOwHqusgE=</c2pa:manifest></metadata></svg>
+<p class="fine">© 2026 Symmy Tech. Prices are in US dollars. The sample sites are concept designs, not client work.</p>
 </footer>
-<script src="/site.js" defer></script>
-<script type="module" src="/assets/moments/moments.js"></script>
+<script src="/studio.js" defer></script>
 </body>
 </html>
