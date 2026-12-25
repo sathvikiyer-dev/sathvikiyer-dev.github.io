@@ -1,0 +1,3 @@
+three.js 0.188 (MIT, https://threejs.org)
+Bagel Fat One and Schibsted Grotesk (SIL Open Font License 1.1)
+Bag model and drawings: Symmy Tech

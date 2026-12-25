@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f2aebf">
+<title>A 3D bag sample for Bitter Waters Coffee</title><meta name="description" content="An unofficial sample: five Bitter Waters coffees on a 3D bag you can turn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%238d1a3b' d='M2 1h6l1 8H1z'/%3E%3Cpath fill='%23fff3e2' d='M3 4h4v3H3z'/%3E%3C/svg%3E">
+<link rel="preload" href="bagel.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bagel;src:url(bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Schibsted;src:url(schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--stage:#f2aebf;--ink:#5d0d2b;--paper:#fff3e2}
+*{box-sizing:border-box;margin:0}html{background:var(--paper)}body{color:var(--ink);font:500 17px/1.5 Schibsted,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#top{position:relative;background:var(--stage);transition:background .7s;height:100svh;min-height:640px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.tag{padding:16px 24px;text-align:center;position:relative;z-index:2}.tag b{font-weight:750}
+h1{position:absolute;inset:0;font:400 clamp(60px,9.300vw,176px)/.9 Bagel,sans-serif;letter-spacing:-.015em;pointer-events:none}
+h1 span{position:absolute;top:40%;transform:translateY(-50%);white-space:nowrap}#n1{right:calc(50% + min(16.5vw,max(27.5svh,176px)))}#n2{left:calc(50% + min(16.5vw,max(27.5svh,176px)))}
+#stage{position:absolute;inset:44px 0 150px}#view{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#view:active{cursor:grabbing}#view:focus-visible{outline-offset:-8px}
+#flat{display:none}.flat #view,.flat .turn{display:none}.flat #flat{display:block;height:94%;margin:auto}
+.bar{grid-row:3;position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:end;padding:0 32px 26px}
+.about p{max-width:22em}.about b{font-size:20px;font-weight:750}
+#coffees{border:0;padding:0;display:flex;gap:14px;justify-content:center;min-width:0}#coffees legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#coffees label{position:relative;width:92px;cursor:pointer;text-align:center;font-size:14px;line-height:1.2;font-weight:600}#coffees input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#coffees canvas{display:block;width:72px;height:72px;border-radius:50%;margin:0 auto 8px;transition:box-shadow .25s,transform .25s cubic-bezier(.22,1,.36,1)}#coffees label:hover canvas{transform:translateY(-4px)}#coffees input:checked+canvas{box-shadow:0 0 0 3px var(--stage),0 0 0 6px var(--ink)}#coffees input:focus-visible+canvas{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--ink)}
+.turn{justify-self:end;display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}.turn button{font:650 16px/1 Schibsted,sans-serif;color:inherit;background:none;border:0;min-height:46px;padding:0 22px;cursor:pointer}.turn button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.turn button:focus-visible{outline-offset:-6px}
+#what{padding:clamp(56px,8vw,120px) 32px;max-width:1240px;margin:auto}
+h2{font:400 clamp(38px,5vw,72px)/1 Bagel,sans-serif;letter-spacing:-.01em;max-width:15em;text-wrap:balance}
+#what .t{columns:2;column-gap:56px;max-width:900px;margin:34px 0 0 auto;font-size:19px}#what .t p{break-inside:avoid;margin-bottom:18px}
+#what .by{max-width:900px;margin:26px 0 0 auto;border-top:2px solid var(--ink);padding-top:18px}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){
+#top{height:auto;min-height:100svh;display:flex;flex-direction:column}.tag{padding:11px 16px;font-size:15px;line-height:1.35}
+h1{position:static;text-align:center;font-size:min(16.5vw,10svh);line-height:.88;padding:2px 0 12px}h1 span{position:static;transform:none;display:block}
+#stage{position:relative;inset:auto;flex:1;min-height:max(300px,46svh);width:100%}
+.bar{display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 12px 20px;text-align:center}.turn{order:-1;justify-self:auto}#coffees{gap:4px;width:100%;order:0}#coffees label{width:auto;flex:1;font-size:13px}#coffees canvas{width:52px;height:52px;margin-bottom:6px}.about{order:1}.about p{max-width:none}
+#what{padding:56px 20px}#what .t{columns:1;font-size:18px;margin-top:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<section id="top">
+<p class="tag"><b>Unofficial sample.</b> Made for Bitter Waters Coffee to look at. The bag art is ours, not theirs.</p>
+<h1><span id="n1">Jam</span> <span id="n2">Sessions</span></h1>
+<div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="A 3D coffee bag. Drag it, or use the left and right arrow keys, to turn it."></canvas><canvas id="flat" role="img" aria-label="The front of the coffee bag"></canvas></div>
+<div class="bar">
+<div class="about"><p><b id="price">₹1,099, 200 g</b></p><p id="notes">Berry jam, globe grapes and fig</p><p><a id="buy" href="https://bitterwaterscoffee.in/product/jam-sessions-sca-87-8/">See it in their shop</a></p></div>
+<fieldset id="coffees"><legend>Choose a coffee</legend></fieldset>
+<div class="turn"><button type="button" id="front" aria-pressed="true">Front</button><button type="button" id="back" aria-pressed="false">Back</button></div>
+</div>
+</section>
+<section id="what">
+<h2>This could sit on each coffee’s page</h2>
+<div class="t">
+<p>Drag the bag to turn it. Shoppers can read the back before they buy, the way they would in a café.</p>
+<p>The real one would match your own bag, built from photos you already have and your own label files. This one is a plain bag with drawings I made for the sample.</p>
+<p>It runs in the phone’s browser. There’s no app to install, and the pictures you already have stay on the page.</p>
+<p>When you release a new coffee, its label goes on the same bag.</p>
+</div>
+<p class="by">Made by Sathvik at <a href="https://symmytech.online">Symmy Tech</a>. Not connected with Bitter Waters Coffee. Want it taken down? Write to <a href="mailto:sathvik@symmytech.online">sathvik@symmytech.online</a>.</p>
+</section>
+</main>
+<noscript><p style="padding:24px">The bag needs JavaScript turned on.</p></noscript>
+<script src="app.js" defer></script>
+</body></html>
