@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f2aebf">
+<title>A 3D bag sample for Shodh Coffee</title><meta name="description" content="An unofficial sample: five Shodh Coffee coffees on a 3D bag you can turn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%231d3d2e' d='M2 1h6l1 8H1z'/%3E%3Cpath fill='%23fff3e2' d='M3 4h4v3H3z'/%3E%3C/svg%3E">
+<link rel="preload" href="yeseva.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="anek.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Yeseva;src:url(yeseva.woff2) format("woff2");font-display:swap}@font-face{font-family:Anek;src:url(anek.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--stage:#cdd685;--ink:#17352a;--paper:#1d3d2e}
+*{box-sizing:border-box;margin:0}html{background:var(--stage)}body{color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#flat{display:none}.flat #view,.flat .turn{display:none}.flat #flat{display:block;height:94%;margin:auto}
+#coffees{border:0;padding:0;min-width:0}#coffees legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#coffees label{position:relative;cursor:pointer}#coffees input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#view{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#view:active{cursor:grabbing}#view:focus-visible{outline-offset:-8px}.turn{display:flex}.turn button{color:inherit;background:none;border:0;cursor:pointer;min-height:46px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{font:500 19px/1.45 Anek,system-ui,sans-serif}
+#top{position:relative;height:100svh;min-height:660px;background:var(--stage);transition:background .7s;overflow:hidden}
+.tag{position:absolute;left:36px;top:24px;max-width:17em;z-index:2;line-height:1.3}.tag b{font-weight:750}
+#stage{position:absolute;inset:0}
+h1{position:absolute;left:36px;top:clamp(108px,15svh,150px);z-index:2;font:400 clamp(56px,min(7.2vw,13svh),148px)/.92 Yeseva,serif;letter-spacing:-.02em;pointer-events:none}h1 span{display:block}h1 span:empty{display:none}
+.bar{position:absolute;right:36px;top:20px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;text-align:right;pointer-events:none}.bar>*{pointer-events:auto}
+#coffees{order:-1;display:grid;justify-items:end}#coffees label{font:400 clamp(24px,2vw,34px)/1 Yeseva,serif;padding:7px 0 7px 20px}#coffees label span{display:inline-block;padding-bottom:3px;border-bottom:3px solid transparent;transition:border-color .2s}#coffees label:hover span,#coffees input:checked+span{border-color:var(--ink)}#coffees input:focus-visible+span{outline:3px solid var(--ink);outline-offset:4px}
+.about b{font-size:26px;font-weight:700}.turn{order:3;gap:22px;margin-top:8px}.turn button{font:650 19px/1 Anek,sans-serif;padding:0 2px;border-bottom:3px solid transparent}.turn button[aria-pressed=true]{border-color:var(--ink)}
+.about{margin-top:20px}
+#what{padding:clamp(64px,9vw,130px) 36px;display:grid;grid-template-columns:repeat(12,1fr);gap:28px;background:var(--paper);color:#f8efd9;transition:background .7s}
+h2{grid-column:4/12;font:400 clamp(36px,4.600vw,70px)/1.06 Yeseva,serif;letter-spacing:-.015em;text-wrap:balance}
+#what .t{grid-column:4/10;font-size:21px;margin-top:14px}#what .t p{margin-bottom:16px}#what .by{grid-column:4/10}#what a:focus-visible{outline-color:#fff}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){body{font-size:18px}
+#top{height:auto;min-height:100svh;display:flex;flex-direction:column}.tag{position:static;max-width:none;padding:12px 18px 0;font-size:16px}
+#stage{position:relative;inset:auto;flex:1;min-height:max(290px,47svh)}h1{position:static;padding:8px 18px 0;font-size:min(17vw,9.500svh);line-height:.9}h1 span{display:inline}
+.bar{position:static;display:grid;grid-template-columns:1fr auto;align-items:start;text-align:left;padding:10px 18px 20px;gap:12px 16px}#coffees{order:3;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 20px;border-top:2px solid var(--ink);padding-top:8px}#coffees label{font-size:22px;padding:9px 0}.turn{order:1;margin:0}.about{order:0;margin:0}.about b{font-size:21px}
+#what{display:block;padding:56px 18px}#what .t{font-size:19px;margin:22px 0}}
+</style></head><body>
+<main>
+<section id="top">
+<p class="tag"><b>Unofficial sample.</b> Made for Shodh Coffee to look at. The print and the bag are ours, not theirs.</p>
+<h1><span id="n1"></span> <span id="n2"></span></h1>
+<div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="A 3D coffee bag. Drag it, or use the left and right arrow keys, to turn it."></canvas><canvas id="flat" role="img" aria-label="The front of the coffee bag"></canvas></div>
+<div class="bar">
+<div class="about"><p><b id="price">&nbsp;</b></p><p id="notes">&nbsp;</p><p><a id="buy" href="https://bitterwaterscoffee.in/product/jam-sessions-sca-87-8/">See it in their shop</a></p></div>
+<fieldset id="coffees"><legend>Choose a coffee</legend></fieldset>
+<div class="turn"><button type="button" id="front" aria-pressed="true">Front</button><button type="button" id="back" aria-pressed="false">Back</button></div>
+</div>
+</section>
+<section id="what">
+<h2>Let people pick up the bag before they buy it</h2>
+<div class="t">
+<p>Drag the bag and it turns under your finger. The back has the tasting notes, the process and the variety, the same things you explain on each coffee’s page.</p>
+<p>The real one would match your own bag, built from photos you already have, with your label artwork on it. The print here was drawn for the sample.</p>
+<p>It runs in the phone’s browser with no app, and your current pictures stay on the page.</p>
+</div>
+<p class="by">Made by Sathvik at <a href="https://symmytech.online">Symmy Tech</a>. Not connected with Shodh Coffee. Want it taken down? Write to <a href="mailto:sathvik@symmytech.online">sathvik@symmytech.online</a>.</p>
+</section>
+</main>
+<noscript><p style="padding:24px">The bag needs JavaScript turned on.</p></noscript>
+<script src="app.js" defer></script>
+</body></html>
