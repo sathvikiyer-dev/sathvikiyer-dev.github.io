@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1f4d38">
+<title>A 3D bag sample for St. Thomas Roasters</title><meta name="description" content="An unofficial sample: five St. Thomas Roasters coffees on a 3D bag you can turn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%231f4d38' d='M2 1h6l1 8H1z'/%3E%3Cpath fill='%23c22f2a' d='M3 4h4v3H3z'/%3E%3C/svg%3E">
+<link rel="preload" href="corben.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Corben;src:url(corben.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--stage:#1f4d38;--ink:#143325;--paper:#f3ead6}
+*{box-sizing:border-box;margin:0}html{background:var(--stage)}body{color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#flat{display:none}.flat #view,.flat .turn{display:none}.flat #flat{display:block;height:94%;margin:auto}
+#coffees{border:0;padding:0;min-width:0}#coffees legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#coffees label{position:relative;cursor:pointer}#coffees input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#view{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#view:active{cursor:grabbing}#view:focus-visible{outline-offset:-8px}.turn{display:flex}.turn button{color:inherit;background:none;border:0;cursor:pointer;min-height:46px}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{font:500 17px/1.5 Figtree,system-ui,sans-serif}
+#top{position:relative;height:100svh;min-height:660px;display:grid;grid-template-rows:auto 1fr auto;background:var(--stage)}
+.tag{padding:12px 24px;text-align:center;background:var(--paper);position:relative;z-index:1}.tag b{font-weight:800}
+#wall{position:relative;min-height:0;overflow:hidden}#stage{position:absolute;inset:0}
+.bar{position:relative;background:var(--paper);display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center;padding:16px 30px;min-height:172px}
+h1{font:700 clamp(34px,3.300vw,60px)/1.05 Corben,serif;letter-spacing:-.02em;margin-bottom:6px}.about p{line-height:1.4}
+#coffees{display:flex;gap:14px}#coffees label{width:92px;text-align:center;font-size:14px;line-height:1.2;font-weight:650}#coffees canvas{display:block;width:72px;height:72px;margin:0 auto 8px}#coffees input:checked+canvas{outline:4px solid var(--ink);outline-offset:3px}#coffees input:focus-visible+canvas{outline:4px dashed var(--ink);outline-offset:5px}
+.turn{justify-self:end}.turn button{font:700 17px/1 Figtree,sans-serif;padding:0 22px;border:3px solid var(--ink)}.turn button+button{border-left:0}.turn button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#what{background:var(--stage);color:var(--paper);padding:clamp(60px,8vw,120px) 30px}#what :focus-visible{outline-color:var(--paper)}#what>*{max-width:1060px;margin-inline:auto}h2{font:700 clamp(36px,5vw,78px)/1.1 Corben,serif;letter-spacing:-.025em;text-wrap:balance}#what .t{font-size:20px;margin-top:36px;max-width:1060px}#what .t p{max-width:36em;margin-bottom:18px}#what .by{margin-top:34px;border-top:3px dashed currentColor;padding-top:18px}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){#top{height:auto;min-height:100svh;display:flex;flex-direction:column}.tag{font-size:15px;line-height:1.35;padding:10px 14px}#wall{flex:1;min-height:max(330px,50svh)}.bar{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:14px 14px 20px}h1{font-size:min(9.200vw,54px)}.turn{order:-1}.turn button{flex:1}#coffees{gap:6px}#coffees label{width:auto;flex:1;font-size:12.500px}#coffees canvas{width:52px;height:52px}#what{padding:52px 16px}#what .t{font-size:18px;margin-top:24px}}
+</style></head><body><main>
+<section id="top">
+<p class="tag"><b>Unofficial sample.</b> Made for St. Thomas Roasters to look at. The quilts and the bag are ours, not theirs.</p>
+<div id="wall"><canvas id="scene" aria-hidden="true"></canvas><div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="A 3D coffee bag. Drag it, or use the left and right arrow keys, to turn it."></canvas><canvas id="flat" role="img" aria-label="The front of the coffee bag"></canvas></div></div>
+<div class="bar"><div class="about"><h1><span id="n1"></span> <span id="n2"></span></h1><p><b id="price">&nbsp;</b>. <span id="notes">&nbsp;</span>. <a id="buy" href="#">See it in their shop</a></p></div><fieldset id="coffees"><legend>Choose a coffee</legend></fieldset><div class="turn"><button type="button" id="front" aria-pressed="true">Front</button><button type="button" id="back" aria-pressed="false">Back</button></div></div>
+</section>
+<section id="what"><h2>Fifty-two coffees, and a bag for each one</h2><div class="t"><p>Holly Blend and Nutty Holiday have no picture in your shop today, and Coconut Cream shows only the logo.</p><p>With this, you type a coffee’s name and add its label on a page inside WordPress. It gets a bag people can turn, on its own product page.</p><p>The real one would match your own bag and carry your own labels. These quilt blocks were drawn for this sample, one for each coffee.</p></div>
+<p class="by">Made by Sathvik at <a href="https://symmytech.online">Symmy Tech</a>. Not connected with St. Thomas Roasters. Want it taken down? Write to <a href="mailto:sathvik@symmytech.online">sathvik@symmytech.online</a>.</p></section>
+</main><noscript><p style="padding:24px">The bag needs JavaScript turned on.</p></noscript><script src="app.js" defer></script></body></html>

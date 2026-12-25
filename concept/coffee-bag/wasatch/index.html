@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#dfe8c4">
+<title>A 3D bag sample for Wasatch Roasting Co.</title><meta name="description" content="An unofficial sample: five Wasatch Roasting Co. coffees on a 3D bag you can turn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%23143327' d='M2 1h6l1 8H1z'/%3E%3Cpath fill='%23a5c987' d='M3 4h4v3H3z'/%3E%3C/svg%3E">
+<link rel="preload" href="park.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Park;src:url(park.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--stage:#dfe8c4;--ink:#143327;--paper:#f7f5ee}
+*{box-sizing:border-box;margin:0}html{background:var(--stage)}body{color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#flat{display:none}.flat #view,.flat .turn{display:none}.flat #flat{display:block;height:94%;margin:auto}
+#coffees{border:0;padding:0;min-width:0}#coffees legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#coffees label{position:relative;cursor:pointer}#coffees input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#view{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#view:active{cursor:grabbing}#view:focus-visible{outline-offset:-8px}.turn{display:flex}.turn button{color:inherit;background:none;border:0;cursor:pointer;min-height:46px}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{font:500 17px/1.5 Park,system-ui,sans-serif}
+#top{position:relative;height:100svh;min-height:660px;display:grid;grid-template-rows:auto 1fr auto;padding:0 26px;background:var(--paper)}
+.tag{padding:13px 0;text-align:center;font-size:16px}.tag b{font-weight:800}
+#sheet{position:relative;border:3px solid var(--ink);overflow:hidden;min-height:0}#stage{position:absolute;inset:0}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;gap:36px;align-items:center;padding:14px 0 18px;min-height:148px}
+h1{font:800 clamp(44px,4.600vw,84px)/.95 Park,sans-serif;letter-spacing:-.02em}.about p{line-height:1.35}.about .n{margin-top:8px}
+#coffees{display:flex;gap:16px}#coffees label{width:88px;font-size:14px;line-height:1.15;font-weight:650;text-align:center}#coffees canvas{display:block;width:88px;height:62px;object-fit:cover;border:2px solid var(--ink);margin-bottom:7px}#coffees input:checked+canvas{outline:4px solid var(--ink);outline-offset:2px}#coffees input:focus-visible+canvas{outline:4px dashed var(--ink);outline-offset:4px}
+.turn{justify-self:end;border:3px solid var(--ink)}.turn button{font:750 17px/1 Park,sans-serif;padding:0 20px}.turn button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#what{background:var(--ink);color:var(--paper);padding:clamp(60px,8vw,120px) 26px}#what>*{max-width:1120px;margin-inline:auto}#what :focus-visible{outline-color:var(--paper)}h2{font:800 clamp(42px,6.200vw,96px)/1 Park,sans-serif;letter-spacing:-.025em;text-wrap:balance}#what .t{font-size:20px;columns:2;column-gap:56px;margin-top:40px}#what .t p{break-inside:avoid;margin-bottom:18px}#what .by{margin-top:30px;border-top:3px solid currentColor;padding-top:16px}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){#top{height:auto;min-height:100svh;padding:0 12px;display:flex;flex-direction:column}.tag{font-size:15px;line-height:1.35;padding:10px 4px}#sheet{flex:1;min-height:max(330px,50svh)}.bar{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:14px 0 18px}h1{font-size:min(13vw,72px)}.turn{order:-1;align-self:stretch}.turn button{flex:1}#coffees{gap:7px}#coffees label{width:auto;flex:1;font-size:12.500px}#coffees canvas{width:100%;height:48px}#what{padding:52px 16px}#what .t{columns:1;font-size:18px;margin-top:26px}}
+</style></head><body><main>
+<section id="top">
+<p class="tag"><b>Unofficial sample.</b> Made for Wasatch Roasting to look at. The maps and the bag are ours, not theirs.</p>
+<div id="sheet"><canvas id="scene" aria-hidden="true"></canvas><div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="A 3D coffee bag. Drag it, or use the left and right arrow keys, to turn it."></canvas><canvas id="flat" role="img" aria-label="The front of the coffee bag"></canvas></div></div>
+<div class="bar"><div class="about"><h1><span id="n1"></span> <span id="n2"></span></h1><p class="n"><b id="price">&nbsp;</b>. <span id="notes">&nbsp;</span>. <a id="buy" href="#">See it in their shop</a></p></div><fieldset id="coffees"><legend>Choose a coffee</legend></fieldset><div class="turn"><button type="button" id="front" aria-pressed="true">Front</button><button type="button" id="back" aria-pressed="false">Back</button></div></div>
+</section>
+<section id="what"><h2>One bag for every new coffee</h2><div class="t"><p>Your shop uses the same bag photo for each coffee and changes the text on it. This is a bag people can turn, so they can read the back before they buy.</p><p>When a new lot lands, you type its name and add its label on a page inside WordPress. The bag appears on that product.</p><p>The real one would match your own bag and carry your own labels. These maps were drawn for this sample, and the mountains on them are invented.</p></div>
+<p class="by">Made by Sathvik at <a href="https://symmytech.online">Symmy Tech</a>. Not connected with Wasatch Roasting Co. Want it taken down? Write to <a href="mailto:sathvik@symmytech.online">sathvik@symmytech.online</a>.</p></section>
+</main><noscript><p style="padding:24px">The bag needs JavaScript turned on.</p></noscript><script src="app.js" defer></script></body></html>

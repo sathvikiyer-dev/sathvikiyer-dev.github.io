@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#c8401f">
+<title>A 3D bag sample for Old Soul Co.</title><meta name="description" content="An unofficial sample: five Old Soul Co. coffees on a 3D bag you can turn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%231f1a14' d='M2 1h6l1 8H1z'/%3E%3Cpath fill='%23f0e2c0' d='M3 4h4v3H3z'/%3E%3C/svg%3E">
+<link rel="preload" href="league.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="ultra.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="oldstd.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:League;src:url(league.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Ultra;src:url(ultra.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:OldStd;src:url(oldstd.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--stage:#c8401f;--ink:#1f1a14;--paper:#f0e2c0}
+*{box-sizing:border-box;margin:0}html{background:var(--stage)}body{color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#flat{display:none}.flat #view,.flat .turn{display:none}.flat #flat{display:block;height:94%;margin:auto}
+#coffees{border:0;padding:0;min-width:0}#coffees legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#coffees label{position:relative;cursor:pointer}#coffees input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#view{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#view:active{cursor:grabbing}#view:focus-visible{outline-offset:-8px}.turn{display:flex}.turn button{color:inherit;background:none;border:0;cursor:pointer;min-height:46px}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{font:700 18px/1.45 OldStd,Georgia,serif}
+#top{position:relative;height:100svh;min-height:660px;display:grid;grid-template-rows:auto 1fr auto;background:var(--stage);transition:background .5s}
+.tag{padding:11px 24px;text-align:center;background:var(--paper);font-size:17px}.tag b{font:400 15px/1 Ultra,serif}
+#wall{position:relative;min-height:0;overflow:hidden}#stage{position:absolute;inset:0}h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.bar{background:var(--paper);display:grid;grid-template-columns:1fr auto 1fr;gap:34px;align-items:center;padding:12px 28px;min-height:112px;border-top:6px solid var(--ink)}.about p{line-height:1.3}.about b{font:400 24px/1.2 Ultra,serif}
+#coffees{display:flex;gap:4px}#coffees label{font:400 30px/1 League,sans-serif;text-transform:uppercase;padding:15px 13px 11px}#coffees label canvas{display:none}#coffees label:has(input:checked){background:var(--ink);color:var(--paper)}#coffees label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.turn{justify-self:end;gap:6px}.turn button{font:400 17px/1 Ultra,serif;padding:0 18px;border:3px solid var(--ink)}.turn button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#what{background:var(--paper);padding:clamp(56px,7vw,110px) 28px}#what>*{max-width:1000px;margin-inline:auto}h2{font:400 clamp(66px,11.500vw,176px)/.92 League,sans-serif;text-transform:uppercase;text-align:center}#what .t{font-size:22px;margin-top:34px;border-block:6px solid var(--ink);padding:28px 0 10px;columns:2;column-gap:52px}#what .t p{break-inside:avoid;margin-bottom:18px}#what .by{margin-top:22px;text-align:center}
+@media(max-width:1180px){#coffees label{font-size:25px;padding-inline:9px}}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){#top{height:auto;min-height:100svh;display:flex;flex-direction:column}.tag{font-size:15.500px;line-height:1.3;padding:9px 14px}#wall{flex:1;min-height:max(340px,54svh)}.bar{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:12px 12px 18px}.turn{order:-1}.turn button{flex:1}#coffees{flex-wrap:wrap;gap:6px}#coffees label{flex:1 1 30%;text-align:center;border:2px solid var(--ink);font-size:25px;padding:14px 4px 10px;white-space:nowrap}#what{padding:48px 16px}#what .t{columns:1;font-size:20px;margin-top:22px}}
+</style></head><body><main>
+<section id="top">
+<p class="tag"><b>Unofficial sample.</b> Made for Old Soul Co. to look at. The posters and the bag are ours, not theirs.</p>
+<h1><span id="n1"></span> <span id="n2"></span></h1><div id="wall"><canvas id="scene" aria-hidden="true"></canvas><div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="A 3D coffee bag. Drag it, or use the left and right arrow keys, to turn it."></canvas><canvas id="flat" role="img" aria-label="The front of the coffee bag"></canvas></div></div>
+<div class="bar"><div class="about"><p><b id="price">&nbsp;</b></p><p id="notes">&nbsp;</p><p><a id="buy" href="#">See it in their shop</a></p></div><fieldset id="coffees"><legend>Choose a coffee</legend></fieldset><div class="turn"><button type="button" id="front" aria-pressed="true">Front</button><button type="button" id="back" aria-pressed="false">Back</button></div></div>
+</section>
+<section id="what"><h2>Let them see the bag they’ll get</h2><div class="t"><p>Your shop shows farms, beans and the roaster at work. Those are good pictures. What’s missing is the bag that turns up at the door.</p><p>Here people can turn it and read both sides before they buy. It works on a phone, with no app.</p><p>You add each new lot yourself, on a page inside WordPress: type the name, add the label, pick the product.</p><p>The real one would match your own bag and carry your own labels. These posters were made for this sample.</p></div>
+<p class="by">Made by Sathvik at <a href="https://symmytech.online">Symmy Tech</a>. Not connected with Old Soul Co. Want it taken down? Write to <a href="mailto:sathvik@symmytech.online">sathvik@symmytech.online</a>.</p></section>
+</main><noscript><p style="padding:24px">The bag needs JavaScript turned on.</p></noscript><script src="app.js" defer></script></body></html>
