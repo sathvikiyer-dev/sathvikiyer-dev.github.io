@@ -12,7 +12,6 @@
   --body:Figtree, system-ui, sans-serif;
   --gutter:clamp(18px, 5.2vw, 100px);
   --ease:cubic-bezier(.22,1,.36,1);
-  --quick:180ms;
 }
 
 *, *::before, *::after {box-sizing:border-box}
@@ -100,6 +99,8 @@ legend {padding:0;margin-bottom:7px;font-size:.93rem;font-weight:800}
 .request-note label[for='preferred-day'] span {font-weight:450;color:var(--muted)}
 .request-note textarea, .request-note input {width:100%;border:1px solid var(--line);border-radius:0;padding:10px 11px;background:#fff9ef}
 .request-note textarea {display:block;min-height:128px;resize:vertical;margin-bottom:16px}
+.request-message {position:relative}
+.request-typing {position:absolute;inset:1px;overflow:hidden;padding:10px 11px;background:#fff9ef;white-space:pre-wrap;overflow-wrap:break-word;pointer-events:none}
 .request-note input {min-height:44px}
 .request-note input::placeholder {color:var(--muted)}
 .actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -139,8 +140,12 @@ legend {padding:0;margin-bottom:7px;font-size:.93rem;font-weight:800}
   .portrait {height:min(78vw, 37svh, 375px)}
   .controls input, .next {scroll-margin-top:calc(min(78vw, 37svh, 375px) + 112px)}
 }
+.heading-line {display:block;clip-path:inset(-.15em -.15em -.24em)}
+.heading-line > span {display:block;white-space:nowrap}
+.scroll-braid {position:absolute;display:block;overflow:hidden;pointer-events:none}
 @media (prefers-reduced-motion:no-preference) {
   html {scroll-behavior:smooth}
-  .portrait.is-changing #braid-art {animation:ink-in var(--quick) var(--ease) both}
-  @keyframes ink-in {from {opacity:.67} to {opacity:1}}
+  .button, .options label > span, .next, .nav-link {transition:transform 140ms var(--ease)}
+  .button:active, .options label:active > span, .next:active, .nav-link:active {transform:scale(.97)}
+  #braid-art, #braid-tails {transform-origin:266px 132px;transition:transform 220ms var(--ease)}
 }

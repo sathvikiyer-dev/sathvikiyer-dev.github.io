@@ -61,11 +61,55 @@ function path(parent, d, stroke, width, fill = 'none') {
   return line;
 }
 
-// Sample the centerline and draw the overlapping lobes across its local tangent.
-function plait(parent, route, width, tone, rootScale = 1) {
+// Trace the Bézier control points in memory. Reading SVG geometry after each
+// inserted path would force the browser to update the drawing repeatedly.
+function trace(start, ...curves) {
+  let route = `M${start.join(' ')}`;
+  let origin = start;
+  let previous = start;
+  let distance = 0;
+  let index = 1;
+  const samples = [[...start, 0]];
+
+  for (const controls of curves) {
+    const quadratic = controls.length === 2;
+    route += `${quadratic ? 'Q' : 'C'}${controls.map((point) => point.join(' ')).join(' ')}`;
+    const points = [origin, ...controls];
+    const steps = Math.max(8, Math.ceil(controls.reduce((sum, [x, y], i) => sum + Math.hypot(x - points[i][0], y - points[i][1]), 0) / 5));
+    for (let step = 1; step <= steps; step += 1) {
+      const t = step / steps;
+      const u = 1 - t;
+      const weights = quadratic ? [u * u, 2 * u * t, t * t] : [u ** 3, 3 * u * u * t, 3 * u * t * t, t ** 3];
+      let x = 0;
+      let y = 0;
+      for (let i = 0; i < points.length; i += 1) {
+        x += points[i][0] * weights[i];
+        y += points[i][1] * weights[i];
+      }
+      distance += Math.hypot(x - previous[0], y - previous[1]);
+      previous = [x, y, distance];
+      samples.push(previous);
+    }
+    origin = controls.at(-1);
+  }
+
+  function pointAt(position) {
+    while (index < samples.length - 1 && position > samples[index][2]) index += 1;
+    while (index > 1 && position < samples[index - 1][2]) index -= 1;
+    const [x, y, from] = samples[index - 1];
+    const [endX, endY, to] = samples[index];
+    const fraction = (position - from) / (to - from);
+    return {x: x + (endX - x) * fraction, y: y + (endY - y) * fraction, angle: Math.atan2(endY - y, endX - x)};
+  }
+  return {route, distance, pointAt};
+}
+
+// Draw the overlapping lobes across the centerline's local tangent.
+function plait(parent, {route, distance, pointAt}, width, tone, rootScale = 1, hanging = null) {
+  const group = document.createElementNS(art.namespaceURI, 'g');
+  parent.append(group);
   const tapered = rootScale < 1;
-  const core = path(parent, route, tapered ? 'none' : tone.ink, width);
-  const distance = core.getTotalLength();
+  const core = path(group, route, tapered ? 'none' : tone.ink, width);
   const step = Math.max(4, width * .48);
   const lobes = [];
   const glints = [];
@@ -75,17 +119,13 @@ function plait(parent, route, width, tone, rootScale = 1) {
   const segments = Math.ceil(distance / step);
   for (let index = 0; index <= segments; index += 1) {
     const position = index * distance / segments;
-    const point = core.getPointAtLength(position);
-    const before = core.getPointAtLength(Math.max(0, position - 1));
-    const after = core.getPointAtLength(Math.min(distance, position + 1));
-    const angle = Math.atan2(after.y - before.y, after.x - before.x);
+    const {x, y, angle} = pointAt(position);
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
     const side = index % 2 === 0 ? 1 : -1;
     const growth = rootScale + (1 - rootScale) * Math.min(1, position / (width * 2));
     const radius = width * growth * (.45 - .10 * (position / distance) ** 5);
-    const at = (across, along) => [
-      point.x + Math.cos(angle) * along - Math.sin(angle) * across * side,
-      point.y + Math.sin(angle) * along + Math.cos(angle) * across * side
-    ].map((n) => n.toFixed(1)).join(' ');
+    const at = (across, along) => `${(x + cos * along - sin * across * side).toFixed(1)} ${(y + sin * along + cos * across * side).toFixed(1)}`;
 
     if (tapered) {
       const edge = index === segments ? radius * .45 : radius + width * .05;
@@ -101,8 +141,9 @@ function plait(parent, route, width, tone, rootScale = 1) {
     core.setAttribute('d', `M${left.concat(right.reverse()).join(' L')}Z`);
     core.setAttribute('fill', tone.ink);
   }
-  path(parent, lobes.join(' '), tone.ink, .55, tone.mid);
-  path(parent, glints.join(' '), tone.shine, Math.max(.85, width * .075)).setAttribute('opacity', '.85');
+  path(group, lobes.join(' '), tone.ink, .55, tone.mid);
+  path(group, glints.join(' '), tone.shine, Math.max(.85, width * .075)).setAttribute('opacity', '.85');
+  return {group, route, distance, width, hanging};
 }
 
 function curls(parent, x, start, end, side, tone) {
@@ -123,22 +164,22 @@ function drawScalpRows(parts, style, count, width, end, tone) {
     const frontY = cornrows ? 81 + t ** 2 * 63 : 89 + t ** 2 * 55;
     const backX = cornrows ? 234 - Math.sin(t * Math.PI) * 16 + t * 20 : 279 + t * 25;
     const backY = cornrows ? 124 + t * 142 : 101 + t * 104;
-    const track = `M${frontX} ${frontY} C${frontX - 42} ${frontY - 13} ${backX + 19} ${backY - 36} ${backX} ${backY}`;
+    const track = trace([frontX, frontY], [[frontX - 42, frontY - 13], [backX + 19, backY - 36], [backX, backY]]);
     tracks.push(track);
 
     if (cornrows) {
       const tipX = 165 + t * 143;
       const tipY = end + Math.sin(row * 2.3) * 8;
-      const fall = `M${backX + 11} ${backY - 24} C${backX - 33} ${backY + 35} ${tipX - 7} ${tipY - 56} ${tipX} ${tipY}`;
-      plait(tails, fall, rowWidth, tone);
+      const fall = trace([backX + 11, backY - 24], [[backX - 33, backY + 35], [tipX - 7, tipY - 56], [tipX, tipY]]);
+      plaits.push(plait(tails, fall, rowWidth, tone, 1, {rootY: backY - 24, tipY}));
     }
   }
 
   if (cornrows) {
     // A thin scalp line peeks out from both edges of each plait.
-    for (const track of tracks) path(parts, track, '#956852', rowWidth + 3.4);
+    for (const track of tracks) path(parts, track.route, '#956852', rowWidth + 3.4);
   }
-  for (const track of tracks) plait(parts, track, rowWidth, tone, .66);
+  for (const track of tracks) plaits.push(plait(parts, track, rowWidth, tone, .66));
 }
 
 function drawIndividualBraids(parts, style, count, width, end, tone) {
@@ -169,23 +210,27 @@ function drawIndividualBraids(parts, style, count, width, end, tone) {
       const tipX = ends[0] + (ends[1] - ends[0]) * t + Math.sin(index * 2 + row) * 5;
       const tipY = end + Math.sin(index * 2.3 + row) * 9 + (row - 1) * 6;
       const bend = Math.sin(index * 1.8 + row) * 10;
-      const curve = `M${rootX} ${rootY} C${rootX - 32 + row * 4} ${rootY + 29} ${tipX - 14 + bend} ${tipY - 67} ${tipX} ${tipY - 7} Q${tipX + 1} ${tipY - 3} ${tipX + 3} ${tipY}`;
+      const curve = trace([rootX, rootY],
+        [[rootX - 32 + row * 4, rootY + 29], [tipX - 14 + bend, tipY - 67], [tipX, tipY - 7]],
+        [[tipX + 1, tipY - 3], [tipX + 3, tipY]]);
 
       if (box) {
         const part = Math.min(9, width * .7);
         path(parts, `M${rootX - part} ${rootY} l${part} ${-part} ${part} ${part} ${-part} ${part}Z`, tone.shine, 1.05);
       }
-      plait(art, curve, width, tone, box ? .74 : .38);
+      const braid = plait(art, curve, width, tone, box ? .74 : .38, {rootY, tipY});
+      plaits.push(braid);
 
       if (style === 'boho' && (index + row) % 2 === 0) {
-        const guide = path(art, curve, 'none', 0);
-        const start = guide.getPointAtLength(guide.getTotalLength() - 108);
-        guide.remove();
-        curls(art, start.x, start.y, tipY + 24, row === 2 ? 1 : -1, tone);
+        const start = curve.pointAt(curve.distance - 108);
+        braid.maskWidth = width + 66;
+        curls(braid.group, start.x, start.y, tipY + 24, row === 2 ? 1 : -1, tone);
       }
     }
   });
 }
+
+const plaits = [];
 
 function draw(style, length, size, tone) {
   const {count, width} = sizes[size];
@@ -193,6 +238,7 @@ function draw(style, length, size, tone) {
   byId('hair-cap').setAttribute('fill', tone.ink);
   art.replaceChildren();
   tails.replaceChildren();
+  plaits.length = 0;
   byId('length-tick').setAttribute('d', `M507 ${end}h23`);
   const parts = document.createElementNS(art.namespaceURI, 'g');
   parts.setAttribute('clip-path', 'url(#cap-cut)');
@@ -204,10 +250,22 @@ function draw(style, length, size, tone) {
   if (style !== 'cornrows') drawIndividualBraids(parts, style, count, width, end, tone);
 
   if (style === 'fulani') {
-    const accent = 'M387 131 Q365 152 360 185 T358 233 Q365 285 375 313';
-    plait(art, accent, width * .54, tone);
+    const accent = trace([387, 131], [[365, 152], [360, 185]], [[355, 218], [358, 233]], [[365, 285], [375, 313]]);
+    const braid = plait(art, accent, width * .54, tone);
+    plaits.push(braid);
     for (const y of [298, 305, 312]) {
-      path(art, `M${370 + (y - 298) * .3} ${y}h7`, '#e8bf76', 5.2);
+      path(braid.group, `M${370 + (y - 298) * .3} ${y}h7`, '#e8bf76', 5.2);
+    }
+  }
+}
+
+function recolor(group, previous, next) {
+  for (const node of group.querySelectorAll('[fill], [stroke]')) {
+    for (const attribute of ['fill', 'stroke']) {
+      const color = node.getAttribute(attribute);
+      for (const key of ['ink', 'mid', 'shine']) {
+        if (color === previous[key]) node.setAttribute(attribute, next[key]);
+      }
     }
   }
 }
@@ -233,7 +291,9 @@ function updateRequest() {
   copyButton.firstChild.textContent = 'Copy request ';
 }
 
-function updatePreview(animate = false) {
+let preview;
+
+function updatePreview() {
   const key = picked('style');
   const style = styles[key];
   const length = picked('length');
@@ -243,6 +303,11 @@ function updatePreview(animate = false) {
   const sizeStep = 1 - Object.keys(sizes).indexOf(size);
   const price = style.price + lengthStep * 20 + sizeStep * 30;
   const hours = style.hours + lengthStep * .5 + sizeStep * .5;
+  const previous = preview;
+  preview = {key, length, size, tone, price, hours};
+  const change = !previous || previous.key !== key || previous.size !== size ? 'plait' : previous.length !== length ? 'length' : 'color';
+  const detail = {change, previous, selection: preview};
+  document.dispatchEvent(new CustomEvent('braids:before-update', {detail}));
 
   byId('style-note').textContent = style.note;
   byId('selected-color').textContent = tone.name;
@@ -251,15 +316,19 @@ function updatePreview(animate = false) {
   byId('art-desc').textContent = `Profile drawing showing ${size.toLowerCase()}, ${length.toLowerCase()} ${style.name.toLowerCase()} in ${tone.name.toLowerCase()}.`;
   byId('price').textContent = `$${price}–$${price + 40}`;
   byId('duration').textContent = `${hours}–${hours + 1} hours`;
-  draw(key, length, size, tone);
-  portrait.classList.remove('is-changing');
-  if (animate) {
-    requestAnimationFrame(() => portrait.classList.add('is-changing'));
+  if (change === 'color') {
+    byId('hair-cap').setAttribute('fill', tone.ink);
+    recolor(tails, previous.tone, tone);
+    recolor(art, previous.tone, tone);
+  } else {
+    draw(key, length, size, tone);
+    byId('braids-fallback').setAttribute('display', 'none');
   }
   updateRequest();
+  document.dispatchEvent(new CustomEvent('braids:update', {detail}));
 }
 
-controls.addEventListener('change', () => updatePreview(true));
+controls.addEventListener('change', updatePreview);
 preferredDay.addEventListener('input', updateRequest);
 copyButton.addEventListener('click', async () => {
   const message = request.value;
