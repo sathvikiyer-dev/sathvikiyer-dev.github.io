@@ -122,7 +122,7 @@ legend {padding:0;margin-bottom:7px;font-size:.93rem;font-weight:800}
   .mast {grid-template-columns:minmax(0,1fr) auto;gap:1px 13px;padding-block:11px}
   .location {grid-column:1;grid-row:2;margin-left:44px}
   .brand svg {width:34px;height:34px;flex-basis:34px}
-  .nav-link {grid-column:2;grid-row:1/3;font-size:.78rem;gap:5px;max-width:102px}
+  .nav-link {grid-column:2;grid-row:1/3;font-size:.78rem;gap:5px;white-space:nowrap}
   .intro {grid-template-columns:1fr;gap:13px;padding-block:33px 24px}
   .intro h1 {font-size:clamp(3.35rem,11vw,5rem);max-width:12ch}
   .intro-note p {margin-bottom:12px}
